@@ -74,14 +74,32 @@ CLASS_PURPOSE = {
 PURPOSE_ORDER = ["safety", "texture", "taste", "appearance", "other"]
 EU_WARNING_COLOURS = {"en:e102", "en:e104", "en:e110", "en:e122", "en:e124", "en:e129"}
 
-# Hand-reviewed primary purpose for common multi-function additives.
-# The general rule ("safety wins") mislabels these; each line states why.
+# Hand-reviewed primary purpose for common additives the rule gets wrong:
+# - multi-function additives where "safety wins" picks a secondary role
+# - additives with no function class in the source taxonomy, which the rule labels "other"
+# Each label follows the additive's authorised function in the EU
+# (Regulation (EC) No 1333/2008, Annex II) and its EFSA evaluation; each line states why.
+# An override on a parent code also applies to its sub-types (e.g. E150 -> E150a-d).
+# Deliberately left as "other": E428 (gelatine) and E1510 (ethanol), which are not
+# authorised EU food additives, and E502 (carbonates, generic code), pending a source.
 PURPOSE_OVERRIDES = {
     "en:e322": "texture",  # lecithins: mainly an emulsifier (e.g. chocolate); antioxidant role is secondary
     "en:e450": "texture",  # diphosphates: mainly a raising agent / emulsifying salt
     "en:e503": "texture",  # ammonium carbonates: raising agent; no classes in the source taxonomy
     "en:e341": "texture",  # calcium phosphates: raising agent / anti-caking agent
     "en:e270": "safety",   # lactic acid: acidity regulator; no classes in the source taxonomy
+    # Added Dec 2026: the most frequent additives with no function class in the taxonomy
+    "en:e392": "safety",      # extracts of rosemary: antioxidant
+    "en:e306": "safety",      # tocopherol-rich extract: antioxidant
+    "en:e331iii": "safety",   # trisodium citrate: acidity regulator
+    "en:e296": "taste",       # malic acid: acid (sourness in sweets and drinks)
+    "en:e631": "taste",       # disodium inosinate: flavour enhancer
+    "en:e635": "taste",       # disodium 5'-ribonucleotides: flavour enhancer
+    "en:e336": "texture",     # potassium tartrates (incl. E336i, cream of tartar): raising agent
+    "en:e150": "appearance",  # caramel (E150a-d): colour
+    "en:e160": "appearance",  # carotenoids (E160a-e): colour
+    "en:e579": "appearance",  # ferrous gluconate: keeps the colour of blackened olives
+    "en:e904": "appearance",  # shellac: glazing agent
 }
 
 def override_for(additive_id):

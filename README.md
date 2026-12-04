@@ -136,16 +136,17 @@ Schema source for dbdiagram.io: [`docs/schema.dbml`](docs/schema.dbml).
 | % products with ingredients | ≥ 12% | warn |
 | % unknown category / unknown brand | ≤ 55% / ≤ 40% | warn |
 | % invalid barcodes (not EAN-8/UPC-A/EAN-13/GTIN-14) | ≤ 5% | warn |
-| % additive rows unclassified | ≤ 0.5% | warn |
+| % additive rows without a purpose (unknown or other) | ≤ 3% | warn |
 | Additives without ingredient text | = 0 | warn |
 | Italian products with ingredient tags but no text | = 0 | warn |
 
 ### Issues found and fixed
 
 1. **Double counting (−14% on a core metric).** Open Food Facts tags both a parent code and its sub-type (e.g. E322 and E322i) on the same product. Additive density was overstated at 1.24; keeping only the most specific code corrected it to 1.09. A dedicated check now guards against regressions.
-2. **Mislabelled multi-function additives.** The rule "safety wins when an additive has several functions" labelled lecithin (emulsifier + antioxidant) as a preservative-type additive. Five common additives now use a documented override list, and `purpose_source` records whether each label came from the rule or an override.
-3. **Tags outside the E-number taxonomy.** 44 rows (0.1%) referenced nutrients, combined raising agents or untranslated tags. They are stored as unknown members rather than dropped.
-4. **Coverage gap verified at source.** Only 13.6% of products have ingredient text. The export has a single ingredient column and no recoverable ingredient tags, so the gap is in the data, not the pipeline.
+2. **Mislabelled multi-function additives.** The rule "safety wins when an additive has several functions" labelled lecithin (emulsifier + antioxidant) as a preservative-type additive. These additives now use a documented override list, and `purpose_source` records whether each label came from the rule or an override.
+3. **Additives with no function class.** Half of the entries in the source taxonomy have no function class, so the rule labelled them "other" (6.3% of additive occurrences), including colours such as caramel (E150) and the glazing agent shellac (E904). The most frequent ones were added to the override list, each with its authorised EU function; the data quality check on unclassified rows now counts "other" as well as "unknown".
+4. **Tags outside the E-number taxonomy.** 44 rows (0.1%) referenced nutrients, combined raising agents or untranslated tags. They are stored as unknown members rather than dropped.
+5. **Coverage gap verified at source.** Only 13.6% of products have ingredient text. The export has a single ingredient column and no recoverable ingredient tags, so the gap is in the data, not the pipeline.
 
 ---
 
@@ -208,6 +209,7 @@ reference/      Additive dictionary used for classification and the script that 
 - Products with an ingredient list may differ systematically from those without.
 - Organic status relies on product labels; unlabelled organic products are counted as non-organic.
 - Category shares exclude products without a category.
+- Each additive's purpose comes from the function classes in the Open Food Facts taxonomy plus a documented override list (16 additives). Additives with neither are reported as "other". The label is the additive's main authorised function, not necessarily its role in every product.
 
 ## Data and licence
 

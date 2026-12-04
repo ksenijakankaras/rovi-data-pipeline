@@ -20,8 +20,9 @@ is essential for the app to be useful in stores.
   modelled as a star schema (2 fact and 4 dimension tables). 11 automated data quality
   checks, all passing.
 - **Classification:** each additive assigned a primary purpose (safety, texture, taste,
-  appearance) from its EU function classes, plus a documented override list for five
-  multi-function additives such as lecithin.
+  appearance) from its EU function classes, plus a documented override list of 16
+  additives: multi-function additives such as lecithin, and common additives with no
+  function class in the source taxonomy, such as caramel.
 - **Metrics:** defined once as SQL views (see `docs/metrics.md`).
 - **Statistics:** Mann-Whitney tests per category with Bonferroni correction; Poisson
   regression with category fixed effects and robust standard errors.
@@ -66,6 +67,8 @@ is essential for the app to be useful in stores.
   non-organic, which would understate the difference.
 - All results are associations, not causal effects.
 - Category shares exclude products without a category.
+- Additive purpose is the main authorised function, from the taxonomy's function
+  classes plus a documented override list; additives with neither are labelled "other".
 
 ## Next steps
 

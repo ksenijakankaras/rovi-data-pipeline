@@ -14,7 +14,7 @@ Every metric is defined once, here and in SQL views (`notebooks/04_metrics.py`).
 
 ## Additive purpose categories
 
-Each additive gets one primary purpose from its EU function classes. When an additive has several functions, the first match in this order wins: safety → texture → taste → appearance → other. Five common multi-function additives use a documented override (see `PURPOSE_OVERRIDES` in `02_gold_star_schema.py`).
+Each additive gets one primary purpose from its EU function classes. When an additive has several functions, the first match in this order wins: safety → texture → taste → appearance → other. Sixteen additives use a documented override (see `PURPOSE_OVERRIDES` in `02_gold_star_schema.py`): multi-function additives the rule mislabels, and common additives with no function class in the source taxonomy. Each follows the additive's authorised EU function. Additives with no class and no override are labelled "other".
 
 | Purpose | Function classes |
 |---|---|
