@@ -39,6 +39,8 @@ base = (base
 
 # Remove parent tags when a more specific child is present (e.g. drop en:e322 if en:e322i is there).
 # The next character must be a letter, so en:e150 is NOT treated as a parent of en:e1505 (a different additive).
+# Roman-numeral sub-types are siblings, not parent/child: en:e500i (sodium carbonate) and en:e500ii
+# (sodium bicarbonate) are both kept. So a tag ending in i/v/x is not a parent of a tag that only adds i/v/x.
 base = base.withColumn("additives_tags",
     F.array_distinct(F.transform("additives_tags", lambda x: F.trim(x))))
 
@@ -46,7 +48,8 @@ base = base.withColumn("additives_tags",
     F.filter("additives_tags", lambda t: ~F.exists("additives_tags", lambda u:
         (F.length(u) > F.length(t))
         & u.startswith(t)
-        & u.substr(F.length(t) + 1, F.lit(1)).rlike("^[a-z]$"))))
+        & u.substr(F.length(t) + 1, F.lit(1)).rlike("^[a-z]$")
+        & ~(t.rlike("[ivx]$") & u.substr(F.length(t) + 1, F.length(u)).rlike("^[ivx]+$")))))
 
 print(f"{base.count():,} products")
 

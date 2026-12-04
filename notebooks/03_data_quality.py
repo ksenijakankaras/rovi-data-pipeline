@@ -39,7 +39,10 @@ CHECKS = [
          JOIN {S}.gold_fact_product_additive c
            ON p.product_id = c.product_id AND c.additive_id <> p.additive_id
           AND c.additive_id LIKE CONCAT(p.additive_id, '%')
-          AND substr(c.additive_id, length(p.additive_id) + 1, 1) RLIKE '[a-z]'""", "max", 0, "fail"),
+          AND substr(c.additive_id, length(p.additive_id) + 1, 1) RLIKE '[a-z]'
+          -- siblings such as e500i / e500ii are allowed (same rule as 02_gold_star_schema)
+          AND NOT (p.additive_id RLIKE '[ivx]$'
+                   AND substr(c.additive_id, length(p.additive_id) + 1) RLIKE '^[ivx]+$')""", "max", 0, "fail"),
 ]
 
 # COMMAND ----------

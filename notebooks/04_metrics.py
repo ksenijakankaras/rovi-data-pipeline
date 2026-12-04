@@ -77,6 +77,9 @@
 # MAGIC   AND child.additive_id LIKE CONCAT(parent.additive_id, '%')
 # MAGIC   -- the next character must be a letter (e322 -> e322i), not a digit (e150 -> e1505 is a different additive)
 # MAGIC   AND substr(child.additive_id, length(parent.additive_id) + 1, 1) RLIKE '[a-z]'
+# MAGIC   -- roman-numeral siblings (e500i / e500ii) are different additives, not parent/child
+# MAGIC   AND NOT (parent.additive_id RLIKE '[ivx]$'
+# MAGIC            AND substr(child.additive_id, length(parent.additive_id) + 1) RLIKE '^[ivx]+$')
 # MAGIC GROUP BY parent.additive_id, child.additive_id
 # MAGIC ORDER BY products_with_both DESC
 # MAGIC LIMIT 20;
