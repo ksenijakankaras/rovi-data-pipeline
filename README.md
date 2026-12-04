@@ -23,6 +23,7 @@ The full write-up is in [`docs/analysis.md`](docs/analysis.md).
 | Automated data quality checks passing | **11 / 11** |
 
 **Recommendation:** write the additive knowledge base in order of overall frequency (the top 20 additives cover 60.3% of occurrences, and Y% in snacks, the largest category), add context for meats and appearance-only additives, and prioritise label-photo scanning, because barcode lookup alone covers too few products.
+
 ---
 
 ## Architecture
