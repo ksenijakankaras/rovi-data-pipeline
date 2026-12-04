@@ -199,7 +199,7 @@ reference/      Additive dictionary used for classification and the script that 
 
 1. Create a free Databricks workspace.
 2. Download the Open Food Facts CSV export (`en.openfoodfacts.org.products.csv.gz`, about 1 GB compressed) and upload it to a Unity Catalog volume at `/Volumes/workspace/default/raw/`. Upload `reference/additives.json` to the same volume.
-3. Import the notebooks and run them in order: `01` → `02` → `03` → `04`.
+3. Clone this repository into the workspace as a Git folder (**Workspace → Create → Git folder**, then paste the repository URL). Open the notebooks from that folder and run them in order: `01` → `02` → `03` → `04` → `05`. To get later changes, use **Pull** from the branch menu at the top of any notebook.
 4. Import `dashboards/additive_landscape.lvdash.json` via **Dashboards → Import**.
 
 ## Limitations

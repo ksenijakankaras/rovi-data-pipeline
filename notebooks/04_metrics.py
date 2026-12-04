@@ -86,6 +86,22 @@
 # COMMAND ----------
 
 # MAGIC %sql
+# MAGIC -- Share of additive occurrences by category (categorised products only)
+# MAGIC SELECT c.category_group_name,
+# MAGIC        COUNT(*) AS occurrences,
+# MAGIC        ROUND(100 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS share_pct,
+# MAGIC        ROUND(100 * SUM(COUNT(*)) OVER (ORDER BY COUNT(*) DESC ROWS UNBOUNDED PRECEDING)
+# MAGIC                  / SUM(COUNT(*)) OVER (), 1) AS cum_share_pct
+# MAGIC FROM workspace.rova.gold_fact_product_additive f
+# MAGIC JOIN workspace.rova.gold_fact_product_profile p ON f.product_id = p.product_id
+# MAGIC JOIN workspace.rova.gold_dim_category c ON p.category_key = c.category_key
+# MAGIC WHERE c.category_group_name <> 'Unknown'
+# MAGIC GROUP BY c.category_group_name
+# MAGIC ORDER BY occurrences DESC;
+
+# COMMAND ----------
+
+# MAGIC %sql
 # MAGIC SELECT * FROM workspace.rova.v_kpi_summary;
 
 # COMMAND ----------
