@@ -2,7 +2,7 @@
 
 An end-to-end BI project on **266,749 Italian food products** from Open Food Facts: a Databricks ETL pipeline (bronze → silver → gold), a star-schema data model, automated data quality checks, KPI definitions as SQL views, a dashboard and a statistical analysis.
 
-Built for **Rovi**, a student food-transparency startup, to answer one business question:
+Built for **Rovi**, a food-transparency startup, to answer one business question:
 
 > **Which product categories and additives should the app explain first?**
 
