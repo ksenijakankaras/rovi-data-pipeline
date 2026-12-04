@@ -69,3 +69,9 @@ display(results)
 # MAGIC FROM workspace.rova.dq_results
 # MAGIC WHERE run_ts = (SELECT MAX(run_ts) FROM workspace.rova.dq_results)
 # MAGIC ORDER BY CASE status WHEN 'fail' THEN 0 WHEN 'warn' THEN 1 ELSE 2 END, check_name;
+
+# COMMAND ----------
+
+failed = [r[1] for r in rows if r[6] == "fail"]
+if failed:
+    raise Exception(f"Data quality checks failed: {failed}")
