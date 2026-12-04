@@ -10,6 +10,7 @@ Every metric is defined once, here and in SQL views (`notebooks/04_metrics.py`).
 | **EU-warning colour share** | % of products containing one of the six colours that must carry an EU label warning (E102, E104, E110, E122, E124, E129) | Products with an ingredient list | `v_category_metrics` | Tied directly to a legal label requirement |
 | **Category gap** | % of products with an ingredient list but no category | Products with an ingredient list | `v_kpi_summary` | Target group for a category-prediction model |
 | **Data quality pass rate** | Checks passing ÷ all checks in the latest run | Latest run in `dq_results` | `v_kpi_summary` | Whether the numbers above can be trusted today |
+| **Additive coverage** | Share of additive occurrences covered by the N most frequent additives, overall and within snacks | None | v_additive_coverage | How many knowledge-base entries are needed to explain most of what users scan |
 
 ## Additive purpose categories
 

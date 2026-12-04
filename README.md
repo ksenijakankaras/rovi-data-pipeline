@@ -16,14 +16,13 @@ The full write-up is in [`docs/analysis.md`](docs/analysis.md).
 |---|---|
 | Italian products with an ingredient list | **13.6%** (36,277 of 266,749) |
 | Average additives per product (with ingredients) | **1.09** |
-| Share of additive occurrences in snacks | **34.8%** (snacks + plant-based: 52.5%) |
-| Share of occurrences covered by the top 20 additives | **60.3%** (of 355 in use) |
+| Largest category by additive occurrences | **Snacks, 34.8%** |
+| Share of occurrences covered by the top 20 additives | **60.3%** overall, **Y%** in snacks (of 355 in use) |
 | Desserts with an appearance-only additive (colours, glazing agents) | **~19%** |
 | Organic vs. non-organic, same category | **58% fewer additives** (rate ratio 0.42, 95% CI 0.39–0.45) |
 | Automated data quality checks passing | **11 / 11** |
 
-**Recommendation:** start the additive knowledge base with the top 20 additives and the categories where they occur most (snacks, plant-based foods), add context for meats and appearance-only additives, and prioritise label-photo scanning, because barcode lookup alone covers too few products.
-
+**Recommendation:** write the additive knowledge base in order of overall frequency (the top 20 additives cover 60.3% of occurrences, and Y% in snacks, the largest category), add context for meats and appearance-only additives, and prioritise label-photo scanning, because barcode lookup alone covers too few products.
 ---
 
 ## Architecture

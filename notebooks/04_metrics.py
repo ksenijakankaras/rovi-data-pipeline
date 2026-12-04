@@ -56,6 +56,36 @@
 # COMMAND ----------
 
 # MAGIC %sql
+# MAGIC CREATE OR REPLACE VIEW workspace.rova.v_additive_coverage AS
+# MAGIC WITH counts AS (
+# MAGIC   SELECT f.additive_id,
+# MAGIC          COUNT(*) AS occurrences,
+# MAGIC          SUM(CASE WHEN c.category_group_name = 'Snacks' THEN 1 ELSE 0 END) AS snack_occurrences
+# MAGIC   FROM workspace.rova.gold_fact_product_additive f
+# MAGIC   LEFT JOIN workspace.rova.gold_fact_product_profile p ON f.product_id = p.product_id
+# MAGIC   LEFT JOIN workspace.rova.gold_dim_category c ON p.category_key = c.category_key
+# MAGIC   GROUP BY f.additive_id
+# MAGIC )
+# MAGIC SELECT
+# MAGIC   additive_id,
+# MAGIC   occurrences,
+# MAGIC   ROW_NUMBER() OVER (ORDER BY occurrences DESC, additive_id) AS additive_rank,
+# MAGIC   ROUND(100 * SUM(occurrences) OVER (ORDER BY occurrences DESC, additive_id ROWS UNBOUNDED PRECEDING)
+# MAGIC             / SUM(occurrences) OVER (), 1) AS cum_share_pct,
+# MAGIC   ROUND(100 * SUM(snack_occurrences) OVER (ORDER BY occurrences DESC, additive_id ROWS UNBOUNDED PRECEDING)
+# MAGIC             / SUM(snack_occurrences) OVER (), 1) AS cum_snack_share_pct
+# MAGIC FROM counts;
+
+# COMMAND ----------
+
+# MAGIC %sql
+# MAGIC SELECT additive_rank, additive_id, cum_share_pct, cum_snack_share_pct
+# MAGIC FROM workspace.rova.v_additive_coverage
+# MAGIC WHERE additive_rank IN (10, 20, 30, 40, 50, 100);
+
+# COMMAND ----------
+
+# MAGIC %sql
 # MAGIC SELECT * FROM workspace.rova.v_kpi_summary;
 
 # COMMAND ----------
