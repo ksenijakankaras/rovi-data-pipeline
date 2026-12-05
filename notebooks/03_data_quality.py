@@ -21,7 +21,7 @@ CHECKS = [
      f"SELECT 100 * AVG(CASE WHEN product_id RLIKE '^[0-9]{{8}}$|^[0-9]{{12,14}}$' THEN 0 ELSE 1 END) FROM {S}.gold_dim_product", "max", 5, "warn"),
     ("pct_additive_rows_unclassified", "gold_fact_product_additive",
      # Rows with no usable purpose: tags outside the taxonomy ('unknown') and additives without a function class ('other').
-     # Threshold estimated before the Dec 2026 override run (about 2.4% expected); reset it just above the new baseline.
+     # Baseline 2.4% after the Dec 2026 overrides; the threshold leaves a small margin above it.
      f"""SELECT 100 * AVG(CASE WHEN d.additive_id IS NULL OR d.primary_purpose IN ('unknown', 'other') THEN 1 ELSE 0 END)
          FROM {S}.gold_fact_product_additive f
          LEFT JOIN {S}.gold_dim_additive d ON f.additive_id = d.additive_id""", "max", 3, "warn"),

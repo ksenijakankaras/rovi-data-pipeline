@@ -4,14 +4,13 @@
 
 ## Summary
 
-Rovi should build its additive explanations first for **snacks and plant-based foods**,
-which together account for 52.5% of additive occurrences among categorised Italian
-products (snacks alone: 34.8%), followed by **meats, desserts and drink preparations**,
-which contain the additives that most need context: preservatives such as nitrites in
-cured meats, and colours used only for appearance in desserts and drinks. Additive use
-is highly concentrated: the 20 most common additives make up 60.3% of all occurrences
-out of 355 in use, so a small curated knowledge base covers most of what users will
-scan. However, only 13.6% of products have an ingredient list, so a label-photo fallback
+Rovi should write its additive explanations in order of how often each additive occurs.
+Additive use is highly concentrated: the 20 most common additives make up 60.3% of all
+occurrences out of 355 in use, and 63.7% in snacks, the largest category (34.8% of
+occurrences), so a small curated knowledge base covers most of what users will scan.
+Category matters for context rather than order: **meats, desserts and drink
+preparations** contain the additives that most need explaining, such as nitrites in
+cured meats and colours used only for appearance in desserts and drinks. However, only 13.6% of products have an ingredient list, so a label-photo fallback
 is essential for the app to be useful in stores.
 
 ## Data and method
@@ -36,9 +35,11 @@ is essential for the app to be useful in stores.
    average 1.09 additives. Snacks combine high density (2.03) with high volume and account
    for 34.8% of all additive occurrences; plant-based foods have low density (0.53) but
    are so numerous that they add another 17.7%. Four categories cover 66.1% of
-   occurrences, and the top 20 of 355 additives cover 60.3%.
-3. **Appearance-only additives are uncommon overall but clustered.** They appear in 4.5% of
-   products, but in about 19% of desserts, 14% of supplements and 13% of drink
+   occurrences, and the top 20 of 355 additives cover 60.3% (63.7% within snacks; the
+   top 40 cover 77.1%). Ranking additives by overall frequency covers snacks at least as
+   well as it covers the whole dataset, so a separate list per category adds little.
+3. **Appearance-only additives are uncommon overall but clustered.** They appear in 5.0% of
+   products, but in 22.5% of desserts, 14.9% of supplements and 13.7% of drink
    preparations. No colour appears among the 20 most common additives.
 4. **Organic products contain fewer additives, even within the same category.** The simple
    comparison shows 0.40 vs 1.17 additives per product (−66%). Controlling for category,
@@ -50,8 +51,8 @@ is essential for the app to be useful in stores.
 
 ## Recommendation
 
-1. **Volume first:** write knowledge-base entries for the top 20 additives, then for the
-   additives most common in snacks and plant-based foods.
+1. **Volume first:** write knowledge-base entries in order of overall frequency: the top
+   20 additives first (60.3% of occurrences, 63.7% in snacks), then up to 40 (77.1%).
 2. **Context second:** add category-specific explanations for meats (e.g. why nitrites
    are used in cured meat) and for appearance-only additives in desserts and drinks.
 3. Prioritise label-photo scanning in the product roadmap, since barcode lookup alone

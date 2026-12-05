@@ -18,7 +18,7 @@ The full write-up is in [`docs/analysis.md`](docs/analysis.md).
 | Average additives per product (with ingredients) | **1.09** |
 | Largest category by additive occurrences | **Snacks, 34.8%** |
 | Share of occurrences covered by the top 20 additives | **60.3%** overall, **63.7%%** in snacks (of 355 in use) |
-| Desserts with an appearance-only additive (colours, glazing agents) | **~19%** |
+| Desserts with an appearance-only additive (colours, glazing agents) | **22.5%** |
 | Organic vs. non-organic, same category | **58% fewer additives** (rate ratio 0.42, 95% CI 0.39–0.45) |
 | Automated data quality checks passing | **11 / 11** |
 
@@ -144,7 +144,7 @@ Schema source for dbdiagram.io: [`docs/schema.dbml`](docs/schema.dbml).
 
 1. **Double counting (−14% on a core metric).** Open Food Facts tags both a parent code and its sub-type (e.g. E322 and E322i) on the same product. Additive density was overstated at 1.24; keeping only the most specific code corrected it to 1.09. A dedicated check now guards against regressions.
 2. **Mislabelled multi-function additives.** The rule "safety wins when an additive has several functions" labelled lecithin (emulsifier + antioxidant) as a preservative-type additive. These additives now use a documented override list, and `purpose_source` records whether each label came from the rule or an override.
-3. **Additives with no function class.** Half of the entries in the source taxonomy have no function class, so the rule labelled them "other" (6.3% of additive occurrences), including colours such as caramel (E150) and the glazing agent shellac (E904). The most frequent ones were added to the override list, each with its authorised EU function; the data quality check on unclassified rows now counts "other" as well as "unknown".
+3. **Additives with no function class.** Half of the entries in the source taxonomy have no function class, so the rule labelled them "other" (6.3% of additive occurrences), including colours such as caramel (E150) and the glazing agent shellac (E904). The most frequent ones were added to the override list, each with its authorised EU function; unclassified rows ("other" plus "unknown") fell to 2.4%, and the data quality check now counts both.
 4. **Tags outside the E-number taxonomy.** 44 rows (0.1%) referenced nutrients, combined raising agents or untranslated tags. They are stored as unknown members rather than dropped.
 5. **Coverage gap verified at source.** Only 13.6% of products have ingredient text. The export has a single ingredient column and no recoverable ingredient tags, so the gap is in the data, not the pipeline.
 
