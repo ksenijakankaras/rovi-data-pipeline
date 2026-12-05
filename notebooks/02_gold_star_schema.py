@@ -19,11 +19,9 @@ def last_item(col):
 
 base = silver
 
-# Open Food Facts has a "main_category" column (the most specific category); use it if present
-if "main_category" in bronze.columns:
-    main_cat = bronze.select("code", "main_category").dropDuplicates(["code"])
-    base = base.join(main_cat, "code", "left")
-else:
+# Open Food Facts has a "main_category" column (the most specific category). Silver keeps it from the
+# same row as everything else (the newest version of each barcode); if the export lacks it, use null.
+if "main_category" not in base.columns:
     base = base.withColumn("main_category", F.lit(None).cast("string"))
 
 brand_raw = F.trim(F.split(F.col("brands"), ",").getItem(0))  # first brand only

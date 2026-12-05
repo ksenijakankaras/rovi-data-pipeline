@@ -27,8 +27,9 @@ print(f"{bronze.count():,} products worldwide")
 # COMMAND ----------
 
 from pyspark.sql import functions as F
+from pyspark.sql import Window
 
-wanted = ["code", "product_name", "brands", "categories_tags", "countries_tags",
+wanted = ["code", "product_name", "brands", "main_category", "categories_tags", "countries_tags",
           "ingredients_text", "additives_tags", "allergens", "labels_tags",
           "nova_group", "last_modified_t"]
 cols = [c for c in wanted if c in bronze.columns]
@@ -45,8 +46,15 @@ silver = (bronze.select(*cols)
           .withColumn("labels_tags", to_array("labels_tags"))
           .withColumn("nova_group", F.col("nova_group").cast("int"))
           .withColumn("last_modified", F.from_unixtime(F.col("last_modified_t").cast("long")).cast("timestamp"))
-          .drop("last_modified_t")
-          .dropDuplicates(["code"]))
+          .drop("last_modified_t"))
+
+# One row per barcode: keep the most recently modified version.
+# dropDuplicates would keep an arbitrary row, which can change between runs.
+newest_first = Window.partitionBy("code").orderBy(F.col("last_modified").desc_nulls_last())
+silver = (silver
+          .withColumn("_rank", F.row_number().over(newest_first))
+          .filter(F.col("_rank") == 1)
+          .drop("_rank"))
 
 silver.write.mode("overwrite").saveAsTable("workspace.rova.silver_products_it")
 print(f"{spark.table('workspace.rova.silver_products_it').count():,} Italian products")
